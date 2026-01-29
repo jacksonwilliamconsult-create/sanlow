@@ -1,0 +1,675 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanlow International Consulting | 香港国际咨询公司</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary-blue: #003366;
+            --secondary-blue: #0066cc;
+            --accent-gold: #d4af37;
+            --light-blue: #f0f8ff;
+            --text-dark: #333333;
+            --text-light: #666666;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            color: var(--primary-blue);
+            font-size: 28px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .logo-text span {
+            color: var(--accent-gold);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary-blue);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary-blue);
+            cursor: pointer;
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.85), rgba(0, 51, 102, 0.9)), url('https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-address {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px 25px;
+            border-radius: 30px;
+            margin-top: 20px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .hero-address i {
+            margin-right: 10px;
+            color: var(--accent-gold);
+        }
+        
+        /* 服务区域 */
+        .services {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 18px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .service-card {
+            background: var(--light-blue);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--secondary-blue);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            height: 80px;
+            background-color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+        }
+        
+        .service-content {
+            padding: 30px;
+        }
+        
+        .service-content h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+        
+        .service-content p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        .service-features {
+            list-style: none;
+        }
+        
+        .service-features li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            color: var(--text-light);
+        }
+        
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .service-features li i {
+            color: var(--accent-gold);
+            margin-right: 10px;
+        }
+        
+        /* 关于我们 */
+        .about {
+            padding: 100px 0;
+            background-color: #f5f9fc;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            font-size: 36px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 17px;
+        }
+        
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 70px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: var(--accent-gold);
+        }
+        
+        .footer-column p, .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--accent-gold);
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info i {
+            margin-right: 15px;
+            color: var(--accent-gold);
+            width: 20px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        .hk-flag {
+            display: inline-block;
+            width: 20px;
+            height: 15px;
+            background: linear-gradient(to right, #FF0000 33%, white 33%, white 66%, #FF0000 66%);
+            position: relative;
+            margin-right: 8px;
+            vertical-align: text-bottom;
+        }
+        
+        .hk-flag:after {
+            content: "★";
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+                text-align: center;
+                padding: 15px 0;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .service-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-chart-line logo-icon"></i>
+                <div class="logo-text">Sanlow<span>Consulting</span></div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="mainNav">
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#services">我们的服务</a></li>
+                    <li><a href="#about">关于我们</a></li>
+                    <li><a href="#contact">联系我们</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>专业的国际咨询服务</h1>
+            <p>Sanlow International Consulting 为全球客户提供专业的政策咨询、经济金融分析和本地化服务。凭借我们在香港的战略位置和国际化团队，我们帮助客户在亚太地区及全球市场取得成功。</p>
+            
+            <div class="hero-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>香港总部 | 专业咨询，全球视野</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务区域 -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>我们的核心服务</h2>
+                <p>Sanlow International Consulting 提供三大核心咨询服务，帮助客户应对复杂的商业环境，把握市场机遇。</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- 服务1 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>地方政策咨询</h3>
+                        <p>深入了解香港、大湾区及亚太地区的政策环境，为客户提供精准的政策解读、合规咨询和政府关系支持。</p>
+                        
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> 政策分析与评估</li>
+                            <li><i class="fas fa-check-circle"></i> 政府关系与合规咨询</li>
+                            <li><i class="fas fa-check-circle"></i> 政策影响预测</li>
+                            <li><i class="fas fa-check-circle"></i> 监管策略制定</li>
+                            <li><i class="fas fa-check-circle"></i> 公共事务管理</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 服务2 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>经济金融分析</h3>
+                        <p>提供全面的宏观经济分析、行业研究和投资评估，帮助客户做出明智的商业和投资决策。</p>
+                        
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> 宏观经济与市场分析</li>
+                            <li><i class="fas fa-check-circle"></i> 投资风险评估</li>
+                            <li><i class="fas fa-check-circle"></i> 行业趋势研究</li>
+                            <li><i class="fas fa-check-circle"></i> 财务建模与预测</li>
+                            <li><i class="fas fa-check-circle"></i> 并购与战略投资咨询</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 服务3 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>市场本地化</h3>
+                        <p>帮助国际企业成功进入亚太市场，提供文化适应、市场进入策略和运营本地化等全方位服务。</p>
+                        
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> 市场进入策略规划</li>
+                            <li><i class="fas fa-check-circle"></i> 文化适应与本地化咨询</li>
+                            <li><i class="fas fa-check-circle"></i> 合作伙伴筛选与对接</li>
+                            <li><i class="fas fa-check-circle"></i> 本地运营支持</li>
+                            <li><i class="fas fa-check-circle"></i> 跨文化团队建设</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section class="about" id="about">
+        <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>关于 Sanlow International Consulting</h2>
+                        <p>Sanlow International Consulting 是一家总部位于香港的国际咨询公司，专注于为亚太地区及全球客户提供专业的政策咨询、经济金融分析和本地化服务。</p>
+                        <p>我们的团队由经验丰富的政策分析师、经济学家、金融专家和本地化顾问组成，他们深刻理解香港、大湾区及亚太地区的商业环境和文化背景。</p>
+                        <p>凭借我们在香港的战略位置，我们能够为客户提供独特的视角，帮助他们在快速变化的全球环境中抓住机遇、应对挑战。</p>
+                        <p>我们致力于通过专业的咨询服务，为客户创造可持续的价值，成为他们在亚太地区最可信赖的商业伙伴。</p>
+                        
+                        <div style="margin-top: 30px;">
+                            <div class="contact-info">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <strong>香港总部地址</strong>
+                                    <p>香港中环金融街8号国际金融中心二期</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="香港天际线">
+                    </div>
+                </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sanlow Consulting</h3>
+                    <p>专业的国际咨询服务，帮助客户在亚太地区及全球市场取得成功。我们提供政策咨询、经济金融分析和本地化服务。</p>
+                    <div style="margin-top: 20px;">
+                        <span class="hk-flag"></span>
+                        <span>香港 | 国际金融中心</span>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>联系信息</h3>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>总部地址</strong>
+                            <p>香港中环金融街8号国际金融中心二期</p>
+                        </div>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>联系电话</strong>
+                            <p>+852 1234 5678</p>
+                        </div>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>电子邮箱</strong>
+                            <p>info@sanlowconsulting.hk</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>我们的服务</h3>
+                    <a href="#services">地方政策咨询</a>
+                    <a href="#services">经济金融分析</a>
+                    <a href="#services">市场本地化</a>
+                    <a href="#services">战略咨询</a>
+                    <a href="#services">投资评估</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>关注我们</h3>
+                    <p>订阅我们的简报，获取最新的市场分析和政策洞察</p>
+                    <div style="margin-top: 20px;">
+                        <a href="#" style="display: inline-block; margin-right: 15px;"><i class="fab fa-linkedin fa-2x"></i></a>
+                        <a href="#" style="display: inline-block; margin-right: 15px;"><i class="fab fa-twitter fa-2x"></i></a>
+                        <a href="#" style="display: inline-block;"><i class="fab fa-weixin fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Sanlow International Consulting. 版权所有。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mainNav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // 关闭移动菜单
+                    if (mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                        const icon = mobileMenuBtn.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 服务卡片悬停效果增强
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // 页面加载动画
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s';
+            
+            setTimeout(function() {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
+
